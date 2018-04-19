@@ -1,5 +1,4 @@
-Welcome to the SBFSEM-tools wiki!
-Please note: this is under construction and will soon move to the official [Neitz lab repository](http://github.com/neitzlab/sbfsem-tools).
+*Welcome to the SBFSEM-tools wiki!* Please note: this is under construction and will soon move to the official [Neitz lab repository](http://github.com/neitzlab/sbfsem-tools).
 
 #### Getting started
 Scroll down to read more about the program, or check out some [pictures](Gallery.md) of SBFSEM-tools' capabilities.
@@ -9,7 +8,10 @@ If you want to use SBFSEM-tools to write your own code, read about the [Neuron][
 
 #### About
 SBFSEM-tools is a open source MATLAB toolbox developed in the [Neitz Lab][neitz] at the University of Washington. SBFSEM-tools was built around the [Viking][viking] annotation software, however, many aspects are quite general and may apply easily to other programs and imaging methods.
-SBFSEM-tools provides Matlab support for accessing the connectome annotation database API. Annotation data through Viking's OData service and parsed into Matlab data types. This is abstracted so users can work with familiar objects (neuron, synapse, etc). SBFSEM-tools provides a framework to support data mining and user-defined analysis as well as user interfaces to avoid programming entirely. 
+
+SBFSEM-tools provides Matlab support for accessing the connectome annotation database API. Annotation data through Viking's OData service and parsed into Matlab data types. This is abstracted so users can work with familiar objects like neurons, synapses, etc. SBFSEM-tools provides a framework to support data mining and user-defined analysis as well as user interfaces to avoid programming entirely. 
+
+Importantly, this program is designed around an interest in open sourcing the data and code used in scientific research. Resources to enable sharing the data and code used in by this program for publications are in place. A package to facilitate the use of these tools is coming soon. 
 
 #### Key features:
 - Efficent, accurate 3D rendering of neurons:
@@ -20,6 +22,12 @@ SBFSEM-tools provides Matlab support for accessing the connectome annotation dat
 - Image registration: surfaces from IPL boundary markers, XY offset calculations.
 - Support for generating high resolution, publication quality images
 - Export 3D models to use in programs like Blender
+
+
+#### Work in progress: 
+- A more intuitive representation of connectivity networks. 
+- A more generalized framework for OData queries (in the meantime, contact us if you would like a [Postman][postman] collection explaining common queries). 
+- SWC export and support for biophysical models.
 
 #### For more information:
 - [Viking][viking] software
