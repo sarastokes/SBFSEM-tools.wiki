@@ -59,4 +59,18 @@ Several analyses live outside `sbfsem.analysis.NeuronAnalysis` (probably a sign 
 - Dendrite Segmentation (`dendriteSegmentation.m`) - split a neuron into non-branching segments (used by rendering algorithm).
 
 
+## Volume Registration
+Small misregistrations can be corrected for through the `branchRegistration.m` function. The calculates the offset between all connected annotations spanning two adjacent sections. The median XY offset will be saved to a single file per volume (see example [here][datafolder]) and applied to each imported neuron when converting XY locations from pixels to microns. This means the `VolumeX` and `VolumeY` node properties will be accurate, but the `XYZum` property will have the XY translation applied.
+
+```matlab
+% branchRegistration(source, [sectionA sectionB], saveMode, visualize)
+% Test the analysis to ensure accuracy. This will plot the XY offsets (in pixels)
+branchRegistration('i', [1554 1555], false, true);
+% If the plot looks good, run again and save the output
+branchRegistration('i', [1554 1555], true);
+```
+Once saved to the XY_OFFSET file (in data folder), this cannot be reversed. For this reason, add every registration applied to a single [script][registration]. This way the xy offset values can be reset and reapplied.
+
 [util]: https://github.com/sarastokes/SBFSEM-tools/tree/master/util/analysis
+[registration]: https://github.com/sarastokes/SBFSEM-tools/blob/master/data/NeitzInferiorMonkeyRegistration.m
+[datafolder]: https://github.com/sarastokes/SBFSEM-tools/tree/master/data
