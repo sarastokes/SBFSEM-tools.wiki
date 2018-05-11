@@ -34,25 +34,34 @@ c1441 = Neuron(1441, 't', true)
 openvar('c6800')
 ```
 
-From here you can see a list of properties. Click on `nodes`. The `nodes` property is a table (think Excel spreadsheet...) where each row is a single annotation (Location in Viking). Each annotation is distinguished by a unique Location ID, which makes up the first column. The second column is the ParentID, which should all be equal to the Neuron's ID. If you scroll to the bottom, you'll see the synapse locations associated. 
+From here you can see a list of properties. Click on `nodes`. The `nodes` property is a table (think Excel spreadsheet...) where each row is a single annotation (Location in Viking). Each annotation is distinguished by a unique **Location ID**, which makes up the first column. The second column is the ParentID, which should all be equal to the Neuron's ID. If you scroll to the bottom, you'll see the synapse locations associated. 
 
 More intuitive descriptions of the parent/child relationships can be found in the Viking Tutorial by Andrea Bordt in the Marshak Lab or the [XML Schema][metadata].
 
 ## Neuron Methods
 The high-level methods are described here, the rest are covered in the [API][API] section. 
 
-1. *update* - Updates the annotation data by re-importing from the Viking database
+1. **update** - Updates the annotation data by re-importing from the Viking database
 ```matlab
 % Syntax: NEURON.update();
 ```
-2. *printSyn* - Prints a summary of the neuron's synapses.
+2. **printSyn** - Prints a summary of the neuron's synapses. Returns two descriptions: the official Viking StructureTypes and then the detailed StructureTypes used by this program (see the Structure Types section [here][API])
 ```matlab
 % Syntax: NEURON.printSyn();
 c6800.printSyn
 ```
 
+3. **getSomaSize** - Returns the radius (in microns) of the single largest annotation in the neuron, assumed to be the soma.
+```matlab
+somaSize = obj.getSomaSize();
+```
+
+4. **render** - 3D render of the neuron, read more at the [visualization page][visualization].
+
+5. **dae** - export as .dae file, read more at the [visualization page][visualization].
 
 [API]: https://github.com/sarastokes/sbfsem-tools/wiki/API
 [metadata]: http://websvc1.connectomes.utah.edu/NeitzInferiorMonkey/OData/$metadata
+[visualization]: https://github.com/sarastokes/sbfsem-tools/wiki/visualization
 [Neuron]: https://github.com/sarastokes/SBFSEM-tools/blob/master/Neuron.m
 [docPDF]: https://github.com/sarastokes/SBFSEM-tools/blob/master/docs/sbfsem_tools_documentation.pdf

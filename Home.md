@@ -3,8 +3,9 @@
 #### Getting started
 Scroll down to read more about the program, or check out some [pictures][gallery] of SBFSEM-tools' capabilities.
 
-Using this program for the first time? Check out the [user interface][UI]. If you're new to Matlab, there's information about setup in the old [documentation](docs/sbfsem_tools_documentation.pdf).
 If you want to use SBFSEM-tools to write your own code, read about the [Neuron][neuron] class, then check out tools for working with Viking's [API][API].
+
+If you want to avoid programming entirely, check out the [user interface][UI]. If you're new to Matlab, there's information about setup in the old [documentation][olddocs].
 
 #### About
 SBFSEM-tools is a open source MATLAB toolbox developed in the [Neitz Lab][neitz] at the University of Washington. SBFSEM-tools was built around the [Viking][viking] annotation software, however, many aspects are quite general and may apply easily to other programs and imaging methods.
@@ -42,3 +43,4 @@ Importantly, this program is designed around an interest in open sourcing the da
 [viking]: <https://connectomes.utah.edu/>
 [jamiepythonrepo]: <https://github.com/jamesra/py-connectome-analysis>
 [tuliprepo]: <https://github.com/jamesra/TulipPaths>
+[olddocs]: <https://github.com/sarastokes/SBFSEM-tools/blob/master/docs/sbfsem_tools_documentation.pdf>
