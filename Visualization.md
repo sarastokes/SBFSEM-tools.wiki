@@ -43,7 +43,7 @@ c5751.build('outline'); c5752.build('outline');
 % Plot both to a single figure
 c5751.render('EdgeColor', 'k');
 c5752.render('ax', gca, 'FaceColor', [0, 0.4, 1],...
-	'FaceAlpha', 0.1, 'EdgeColor', [0 0.4, 1]);
+    'FaceAlpha', 0.1, 'EdgeColor', [0 0.4, 1]);
 ```
 
 This can get tedious if you're working with more than a few cones. The [ConeMosaic][coneMosaic] class streamlines this process by querying the database for every annotation labeled `lmTRACE`, `sTRACE` or `uTRACE` which mark LM-cones, S-cones and unknown cones, respectively. Many of the cones in NeitzInferiorMonkey are labeled this way.
@@ -90,7 +90,9 @@ inl.doAnalysis(50);
 ```
 
 ## Export
-- Additional mesh processing is possible in Matlab but easier in a 3D rendering program. You can export renders as `.dae` files from the Export menu of RenderApp.
+
+### COLLADA (.dae)
+Additional mesh processing is possible in Matlab but easier in a 3D rendering program. You can export renders as `.dae` files from the Export menu of RenderApp.
 
 From the command line, individual neurons can be exported without first rendering into a figure like so:
 ```matlab
@@ -107,7 +109,20 @@ exportSceneDAE(gca, 'filename.dae');
 
 A good open source program for working with 3D models in [Blender][BLENDER]. In Blender, import a .dae file from the menu bar with File->Import-> COLLADA (.dae).
 
-### See also
+### SWC
+Neurons can also be exported in the [SWC][SWC] file format. 
+
+```matlab
+c2795 = Neuron(2795, 'i');
+# Convert the neuron morphology into SWC format
+x = sbfsem.io.SWC(c2795);
+# Write to a .swc file
+x.save();
+```
+
+The SWC format enables use with a wide range of open source programs (NEURON and the [TREES toolbox][TREES] are two excellent examples). An alternative rendering method to explore is using [swc2vtk][SWC2VTK] in Python to convert `.swc` files to `.vtk` files readable by programs like [ParaView][PARAVIEW]. 
+
+## See also
 The existing 3D rendering tools for Viking ([VikingPlot][VIKINGPLOT] and [VikingView][VIKINGVIEW]) fit the annotation data to geometric primitives.
 
 
@@ -119,3 +134,8 @@ The existing 3D rendering tools for Viking ([VikingPlot][VIKINGPLOT] and [Viking
 [renderTutorial]: https://github.com/sarastokes/SBFSEM-tools/blob/master/tutorials/cylinderRender.mlx
 [IPLMarker]: https://github.com/sarastokes/SBFSEM-tools/blob/master/+sbfsem/+builtin/BoundaryMarker.m
 [registration]: https://github.com/sarastokes/SBFSEM-tools/tree/master/util/registration
+[SWC]: www.research.mssm.edu/cnic/swc.html
+[SWC2VTK]: https://github.com/DaisukeMiyamoto/swc2vtk
+[PARAVIEW]: https://paraview.org
+[NEURON]: https://neuron.yale.org
+[TREES]: www.treestoolbox.org
