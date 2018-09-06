@@ -9,6 +9,8 @@ c2795 = Neuron(2795, 'i');
 ```
 The 3rd argument is optional and defaults to false. Importing synapses (Child Structures in Viking) is time-consuming so only import them if needed. If a function involving synapses is called and you haven't already imported the synapses, they will be imported automatically.
 
+`Neuron` is one of several subclasses of the `NeuronAPI` object. Standard use requires only the `Neuron` class, which provides up to date annotation information via OData queries. For information on the `NeuronJSON` and `NeuronSWC` classes, see the section on [open source][opensource] data.
+
 ## Neuron Properties
 The Neuron class has the following properties:
 
@@ -61,6 +63,7 @@ somaSize = obj.getSomaSize();
 5. **dae** - export as .dae file, read more at the [visualization page][visualization].
 
 [API]: https://github.com/sarastokes/sbfsem-tools/wiki/API
+[opensource]: https://github.com/sarastokes/sbfsem-tools/wiki/Open-Source
 [metadata]: http://websvc1.connectomes.utah.edu/NeitzInferiorMonkey/OData/$metadata
 [visualization]: https://github.com/sarastokes/sbfsem-tools/wiki/visualization
 [Neuron]: https://github.com/sarastokes/SBFSEM-tools/blob/master/Neuron.m

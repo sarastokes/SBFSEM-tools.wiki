@@ -1,10 +1,9 @@
 A `NeuronAnalysis` base class provides a framework for implementing common analyses applied to individual neurons.
 
 ## Existing classes
-See `Tutorial.m` or the code comments for information on these existing analysis classes:
 
-### PrimaryDendriteDiameter
-Returns the median dendrite diameter at a given distance from the soma.
+### DendriteDiameter
+Returns the median dendrite diameter at a given distance from the soma. See the full [tutorial][denddiam](`tutorials/tutorial_DendriteDiameter.m`) for more information
 
 ```matlab
 % Import two horizontal cells
@@ -12,7 +11,7 @@ c4568 = Neuron(4568, 'i');
 c28 = Neuron(28, 'i');
 
 % Here's the primary dendrite diameter analysis:
-a = PrimaryDendriteDiameter(c28);
+a = DendriteDiameter(c28);
 a.plot();
 ```
 
@@ -33,7 +32,7 @@ a.plot();
 b = DendriticFieldHull(c28);
 b.plot()
 ```
-Many neurons have axons that can interfere with the dendritic diameter analysis, as is clear in c28 above. To remove an axis before analysis:
+Many neurons have axons that can interfere with these analyses, as is clear in c28 above. To remove an axis before analysis:
 
 ```matlab
 axonCheck(c28);
@@ -74,3 +73,4 @@ Once saved to the XY_OFFSET file (in data folder), this cannot be reversed. For 
 [util]: https://github.com/sarastokes/SBFSEM-tools/tree/master/util/analysis
 [registration]: https://github.com/sarastokes/SBFSEM-tools/blob/master/data/NeitzInferiorMonkeyRegistration.m
 [datafolder]: https://github.com/sarastokes/SBFSEM-tools/tree/master/data
+[denddiam]: https://github.com/sarastokes/SBFSEM-tools/blob/master/tutorials/tutorial_DendriteDiameter.m

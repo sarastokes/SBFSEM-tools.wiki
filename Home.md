@@ -12,7 +12,7 @@ SBFSEM-tools is a open source MATLAB toolbox developed in the [Neitz Lab][neitz]
 
 SBFSEM-tools provides Matlab support for accessing the connectome annotation database API. Annotation data is queried through Viking's OData service and parsed into Matlab data types. This is abstracted so users can work with familiar objects like neurons, synapses, etc. SBFSEM-tools provides a framework to support data mining and user-defined analysis. However, the key functionality can be accessed without programming through user interfaces.
 
-Importantly, this program is designed around an interest in open sourcing the data and code used in scientific research. Resources to enable sharing the data and code used in by this program for publications are in place. A package to facilitate the use of these tools is coming soon.
+Importantly, this program is designed around an interest in open sourcing the data and code used in scientific research. Resources to enable sharing the data and code used in by this program for publications are in place. Check back for examples as we will post the data and code used in our publications to the [NeitzLab Github][neitzgithub].
 
 #### Key features:
 - Efficent, accurate 3D rendering of neurons:
@@ -22,13 +22,12 @@ Importantly, this program is designed around an interest in open sourcing the da
 - Standard analysis routines for both single neurons and networks.
 - Image registration: surfaces from IPL boundary markers, XY offset calculations.
 - Support for generating high resolution, publication quality images
-- Export 3D models to use in programs like Blender
+- Export 3D models to use in programs like Blender, NEURON and ParaView.
 
 
 #### Work in progress:
 - A more intuitive representation of connectivity networks. For now, this program is best for analyses and visualization of single neurons. See the tools for network analysis developed by Jamie Anderson in the Jones lab: [py-connectome-analysis][jamiepythonrepo], [TulipPaths][tuliprepo].
-- A more generalized framework for OData queries (in the meantime, contact us if you would like a [Postman][postman] collection explaining common queries).
-- SWC export and support for biophysical models.
+- A more generalized framework for OData queries (in the meantime, contact me if you would like a [Postman][postman] collection explaining common queries).
 
 #### For more information:
 - [Viking][viking] software
@@ -44,3 +43,4 @@ Importantly, this program is designed around an interest in open sourcing the da
 [jamiepythonrepo]: <https://github.com/jamesra/py-connectome-analysis>
 [tuliprepo]: <https://github.com/jamesra/TulipPaths>
 [olddocs]: <https://github.com/sarastokes/SBFSEM-tools/blob/master/docs/sbfsem_tools_documentation.pdf>
+[neitzgithub]: <https://github.com/neitzlab>
