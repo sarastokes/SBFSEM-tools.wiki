@@ -12,16 +12,20 @@ RenderApp('i');
 ```
 
 ## GraphApp
-The end goal for GraphApp is to be a viable alternative to exporting single neurons into [Tulip][tulip]. It still needs some work, but performs better than it's predecessor, `NodeView`. The UI controls are the same as in RenderApp.
+This is designed as an alternative to exporting single neurons into [Tulip][tulip]. Like in Tulip, there are two modes: View and Select. In View mode, you can rotate, zoom and pan (see the Help tab for keyboard controls). In Select mode, you can click on individual annotations (nodes) to get information on location ID.
 
 ```matlab
+% Simplest:
+GraphApp();
+
+% Or, to skip the dialog boxes:
 % Open and load in a new neuron
 GraphApp(4568, 'i')
 % Or pass in an existing neuron in the workspace
 c4568 = Neuron(4568, 'i');
 GraphApp(c4568);
 ```
-You can also reach GraphApp from within RenderApp, by right-clicking on a Neuron in the left panel and selecting `Open View >> GraphApp`.
+You can also reach GraphApp from within RenderApp, by right-clicking on a Neuron in the left panel and selecting `Open GraphApp`.
 
 ## Synapse Analysis UIs
 There are several other UIs designed for analyzing synapse distributions. These can be reached from inside RenderApp, by right clicking on a neuron in the left checkbox panel, then choosing from one of the Views.

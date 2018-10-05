@@ -1,4 +1,3 @@
-Other than a few specialized queries, interaction with the annotation database revolves around the `Neuron` class. Read the high-level methods on [neuron][neuron] page before this one.
 
 ## Structure Types
 The Viking Structure Types are represented as an enumerated type ([`sbfsem.core.VikingStructureTypes`][vikingstructuretypes]) and the Tags are found in the `synapses` property table of each Neuron. However, for simplicity, while importing synapses, this program combines the Structure Type and Tags into a single enumerated type ([`sbfsem.core.StructureTypes`][mystructuretypes]) which is used for all subsequent analysis.
@@ -14,8 +13,8 @@ The StructureType class comes with a few helpful methods for parsing through syn
 6. *StructureColor* - Returns the default RGB color for each structure type.
 
 
-## Neuron Methods
-This section provides info on the lower level Neuron methods, continuing from the [Neuron page][neuron]
+## Neuron
+Most interaction with the annotation database revolves around the `Neuron` class. Read the high-level methods on [neuron][neuron] page before this one.
 
 1. **checkSynapses** - Ensures synapses have been imported. If not, runs the 'updateSynapses' method. I include this in all the Neuron methods involving synapses.
 ```matlab
@@ -91,7 +90,13 @@ G = obj.graph();
 G = obj.graph('directed', true, 'visualize', true);
 ```
 
+
+## Boundary Markers
+The `sbfsem.builtin.INLBoundary` and `sbfsem.builtin.GCLBoundary` classes represent all the individual INL-IPL and GCL-IPL markers in a volume. The individual markers are fit to a surface describing the local variations in IPL depth. See the [tutorial][markertutorial] on Boundary Markers for a helpful overview.
+
+
 [neuron]: https://github.com/sarastokes/sbfsem-tools/wiki/Neuron
 [vikingstructuretypes]: https://github.com/sarastokes/SBFSEM-tools/blob/master/%2Bsbfsem/%2Bcore/VikingStructureTypes.m
 [mystructuretypes]: https://github.com/sarastokes/SBFSEM-tools/blob/master/%2Bsbfsem/%2Bcore/StructureTypes.m
 [matlabgraph]: https://www.mathworks.com/help/matlab/graph-and-network-algorithms.html
+[markertutorial]: https://github.com/sarastokes/sbfsem-tools/blob/master/tutorials/tutorial_BoundaryMarkers.m

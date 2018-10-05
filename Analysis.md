@@ -52,9 +52,10 @@ b.plot()
 To create a new analysis, subclass `sbfsem.analysis.NeuronAnalysis` and edit the `doAnalysis` and `visualize` methods.
 
 ## Functions
-Several analyses live outside `sbfsem.analysis.NeuronAnalysis` (probably a sign this needs to be rewritten). These are well commented but not documented and live in `sbfsem\util\analysis` [folder][util]. Some examples:
+Several analyses live outside `sbfsem.analysis.NeuronAnalysis`. These are well commented but not documented and live in `sbfsem\util\analysis` [folder][util]. Some examples:
 - IPL depth estimates (`iplDepth.m`) - estimates stratification relative to Boundary Surface annotations
-- IE Ratio (`ieRatio.m`) - compares bipolar and amacrine cell input
+- IE Ratio (`ieRatio.m`) - simple metric comparing bipolar and amacrine cell input
+- Tortuosity (`tortuosity.m`) - quantifies the extent to which a branch diverges from a straight line ([tutorial][tortuosity]). 
 - Dendrite Segmentation (`dendriteSegmentation.m`) - split a neuron into non-branching segments (used by rendering algorithm).
 
 
@@ -74,3 +75,4 @@ Once saved to the XY_OFFSET file (in data folder), this cannot be reversed. For 
 [registration]: https://github.com/sarastokes/SBFSEM-tools/blob/master/data/NeitzInferiorMonkeyRegistration.m
 [datafolder]: https://github.com/sarastokes/SBFSEM-tools/tree/master/data
 [denddiam]: https://github.com/sarastokes/SBFSEM-tools/blob/master/tutorials/tutorial_DendriteDiameter.m
+[tortuosity]: https://github.com/sarastokes/SBFSEM-tools/blob/master/tutorials/tutorial_Tortuosity.m
